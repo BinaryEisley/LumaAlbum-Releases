@@ -1,4 +1,15 @@
-# 拾光 4.3.3
+# 拾光 4.3.4
+
+修复移动端 PWA 安装与跨来源顶层跳转误报 `origin_rejected` 的问题，补齐零媒体缓存 Service Worker，并在 Web 端新增一键「关闭其他连接」防止忘记退出导致 12 小时占用锁定（保留现有相册与保险箱数据）。
+
+- **修复跨来源顶层导航误报 403 `origin_rejected`**：同源守卫仅对公开入口页（`/`、`/index.html`、`/login`）的 `GET`/`HEAD` 顶层文档导航（`Sec-Fetch-Mode: navigate` + `Sec-Fetch-Dest: document`）放行 `Sec-Fetch-Site: cross-site`，修复通过手机桌面快捷方式、PWA、HTTPS 外部链接或安全上下文开关打开相册报错的问题；所有 `/api/*`、`/auth/*`、媒体流、写请求及 `iframe`/子资源保持严格拦截
+- **零媒体缓存 PWA Service Worker**：新增纯网络透传 `sw.js`（不写入任何照片、缩略图、视频或接口缓存，仅处理顶层导航与离线回退提示）并拆分 `manifest.webmanifest` 图标 `any` / `maskable` 声明，使 Android Edge / Chrome 安全上下文下完整支持独立 PWA 安装
+- **主页与受阻页一键「关闭其他连接」**：新增 `GET /auth/sessions` 与 `POST /auth/sessions/revoke-others`（带 CSRF 校验），在 Web 主页顶栏、侧栏底部与 423 连接占用提示页均可一键注销其他设备会话并立即释放占用锁，不再需要等待 12 小时过期或重启容器
+- 本次升级使用 `dataPolicy=preserve`，完整保留现有已配置的相册连接、索引缓存、收藏、轮播方案与保险箱数据；已在 `4.3.2` / `4.3.3` 的 Web 与 Windows 桌面端可直接在「偏好设置 → 应用更新」点击「立即在线更新」一键升级
+
+---
+
+## 4.3.3（历史更新）
 
 完成两项后端安全加固：修复反向代理 `X-Forwarded-For` 头部伪造绕过登录限流的问题，并以跨平台句柄级安全边界打开全面消除本地媒体读取的 TOCTOU 竞争窗口（保留现有相册与保险箱数据）。
 
