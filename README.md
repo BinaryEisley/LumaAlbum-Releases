@@ -2,16 +2,16 @@
 
 拾光（Luma Album）是一款连接**本地目录 / 共享文件夹、群晖 Synology Photos 与 WebDAV** 的跨端私人相册，采用 **React + Rust 共享核心 + WebAssembly** 构建，同一套界面与媒体引擎同时运行于 Windows 桌面端、Windows Web 服务、群晖 NAS（x86_64 Docker）与 iStoreOS / 香橙派 5 Plus（ARM64 Docker）。
 
-当前发布版本为 **4.3.7**（v4.3）。
+当前发布版本为 **4.3.8**（v4.3）。
 
-[下载 4.3.7 正式版与升级包 (`web-v4.3.7`)](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.7) · [Docker Hub 多架构镜像 (`binaryeisley/luma-album:4.2.0`)](https://hub.docker.com/r/binaryeisley/luma-album) · [版本更新说明](web/RELEASE_NOTES.md) · [Docker 首次部署](web/DEPLOYMENT.md) · [网页在线更新指南](web/APP-UPDATES.md)
+[下载 4.3.8 正式版与升级包 (`web-v4.3.8`)](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.8) · [Docker Hub 多架构镜像 (`binaryeisley/luma-album:4.2.0`)](https://hub.docker.com/r/binaryeisley/luma-album) · [版本更新说明](web/RELEASE_NOTES.md) · [Docker 首次部署](web/DEPLOYMENT.md) · [网页在线更新指南](web/APP-UPDATES.md)
 
 ---
 
 ## 核心特性
 
 - **多相册源统一接入与本地实时监听**：支持本地文件夹 / NAS 挂载目录、群晖 Synology Photos（个人空间与共享空间）及标准 WebDAV，支持侧栏在线编辑相册配置、定时自动扫描与本地目录 `notify` 防抖实时监听。
-- **全来源缩略图管线与多视图液态玻璃界面**：本地、SMB、WebDAV 与群晖均支持 640px 自动旋正压缩缩略图（含纯 Rust MP4/MOV 视频时长提取与可选 `ffmpeg` 视频封面帧），内置环形影廊、扇形影廊、虚拟化大库照片墙与「按文件夹」层级视图；采用 macOS 26 风格悬浮可折叠液态玻璃侧栏、顶部悬浮胶囊命令条、移动端底部上滑卡片与 PWA 桌面安装支持，支持 6 套精选主题、6 套氛围套装、三层液态玻璃质感、65 种动态背景与鼠标点击/拖尾特效；目录提取、采样与查看器几何缩放平移由 Rust WASM 加速。
+- **全来源缩略图管线与多视图液态玻璃界面**：本地、SMB、WebDAV 与群晖均支持 640px 自动旋正压缩缩略图（含纯 Rust MP4/MOV 视频时长提取与可选 `ffmpeg` 视频封面帧），内置环形影廊、扇形影廊、虚拟化大库照片墙与「按文件夹」层级视图；采用 macOS 26 风格悬浮可折叠液态玻璃侧栏、顶部悬浮胶囊命令条、移动端底部上滑卡片与 PWA 桌面安装支持，支持 6 套精选主题、6 套氛围套装、三层液态玻璃质感、65 种动态背景与鼠标点击/拖尾特效。目录提取、照片日期、影廊抽样与查看器缩放平移使用 JavaScript，前端暂不启用 Rust/WASM 加速。
 - **全格式媒体、多路 HEIC 压缩转换与大视频流式播放**：支持常见图片、HEIC / TIFF 多路并发快速解码（JPEG 高画质压缩输出，前台原图优先）、iPhone 实况照片（Live Photo）伴生视频，以及 `.mp4`、`.mov`、`.mkv`、`.webm`、`.ogv`、`.3gp` 视频播放；远程群晖与 WebDAV 视频按 32 MiB `Range` 窗口分段拉取（无缓冲流式转发上限 16 GiB），4K 长视频即点即播、随意拖动进度。
 - **专业查看器与连续轮播**：查看器内置原图/视频一键下载、桌面端资源管理器定位文件、手动 90° 旋转、可选底部缩略图胶片条、`?` 快捷键浮层、相对路径一键直达所在目录，以及移动端下滑关闭查看器、底部卡片下拉关闭、视频双击左右 ±10 秒手势；支持随机/顺序轮播、多相册轮播方案（Plans）、顶栏快捷续播与损坏项目自动跳过。
 - **隐私保险箱、访问控制与在线版本检查**：内置独立密码保护的加密隐私保险箱（Vault）；Web 端配备不泄露照片的中性动态光影登录页（内置 65 种动态背景选板、6 套一键氛围套装与持久化外观记忆），支持密码文件（`LUMA_WEB_PASSWORD_FILE`）或首次启动口令保护，媒体接口统一使用 `Cache-Control: no-store`；Web 与桌面端均支持应用内在线检查 GitHub Release 新版本并自动匹配对应平台产物。
@@ -20,32 +20,32 @@
 
 ## 运行环境与交付产物
 
-| 运行环境 | 运行时标识 | 4.3.7 交付产物 | 说明 |
+| 运行环境 | 运行时标识 | 4.3.8 交付产物 | 说明 |
 | --- | --- | --- | --- |
-| **Windows 桌面端 (x64)** | Tauri / WebView2 | `LumaAlbumReact-4.3.7-windows-x64.exe` | 独立桌面程序（支持应用内一键在线更新，本地构建输出至 `React/Desktop/LumaAlbumReact.exe`） |
-| **Windows Web 端 (x64)** | `windows-amd64-v1` | `web/release/luma-web.exe` / `Luma-Web-4.3.7-windows-amd64-v1.luma` | 内嵌前端的 Windows Web 服务（配合 `web/Start-Web.cmd` 启动），支持服务端直连或 `.luma` 升级 |
-| **群晖 NAS Docker (x86_64)** | `linux-amd64-v1` | `Luma-Web-4.3.7-linux-amd64-v1.luma` | 搭配 `web/compose.nas.yaml`，支持网页端一键在线更新或手动上传 `.luma` |
-| **iStoreOS / 香橙派 5 Plus (ARM64)** | `linux-arm64-v1` | `Luma-Web-4.3.7-linux-arm64-v1.luma` | 搭配 `web/compose.orangepi5plus.yaml`，支持网页端一键在线更新或手动上传 `.luma` |
+| **Windows 桌面端 (x64)** | Tauri / WebView2 | `LumaAlbumReact-4.3.8-windows-x64.exe` | 独立桌面程序（支持应用内一键在线更新，本地构建输出至 `React/Desktop/LumaAlbumReact.exe`） |
+| **Windows Web 端 (x64)** | `windows-amd64-v1` | `web/release/luma-web.exe` / `Luma-Web-4.3.8-windows-amd64-v1.luma` | 内嵌前端的 Windows Web 服务（配合 `web/Start-Web.cmd` 启动），支持服务端直连或 `.luma` 升级 |
+| **群晖 NAS Docker (x86_64)** | `linux-amd64-v1` | `Luma-Web-4.3.8-linux-amd64-v1.luma` | 搭配 `web/compose.nas.yaml`，支持网页端一键在线更新或手动上传 `.luma` |
+| **iStoreOS / 香橙派 5 Plus (ARM64)** | `linux-arm64-v1` | `Luma-Web-4.3.8-linux-arm64-v1.luma` | 搭配 `web/compose.orangepi5plus.yaml`，支持网页端一键在线更新或手动上传 `.luma` |
 
 ---
 
 ## 快速开始：部署与网页在线升级
 
-### 1. 已有 4.0.x / 4.1.x / 4.2.x / 4.3.x 环境：无损升级至 4.3.7（推荐）
+### 1. 已有 4.0.x / 4.1.x / 4.2.x / 4.3.x 环境：无损升级至 4.3.8（推荐）
 
 日常版本升级无需重新拉取或导入几百 MB 的 Docker 镜像（`4.3.2` 起支持**一键在线直连更新**，无需经电脑中转）：
 
 - **方式 A（4.3.2 及之后版本推荐：一键在线直连更新）**：打开 **偏好设置 → 应用更新 → 检查更新**，检测到新版本后直接点击 **立即在线更新**，Web 端由服务器直接从 GitHub 拉取并校验 SHA-256 后自动替换重启，Windows 桌面端自动下载校验并重启替换。
 - **方式 B（4.3.1 及更早版本首次升级，或离线内网环境：手动上传 `.luma`）**：
-  1. 从 [`web-v4.3.7` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.7) 下载对应平台的 `.luma` 升级包：
-     - **群晖（Intel / AMD x86_64）**：`Luma-Web-4.3.7-linux-amd64-v1.luma`
-     - **iStoreOS / 香橙派 5 Plus（ARM64）**：`Luma-Web-4.3.7-linux-arm64-v1.luma`
-     - **Windows Web（x64）**：`Luma-Web-4.3.7-windows-amd64-v1.luma`
+  1. 从 [`web-v4.3.8` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.8) 下载对应平台的 `.luma` 升级包：
+     - **群晖（Intel / AMD x86_64）**：`Luma-Web-4.3.8-linux-amd64-v1.luma`
+     - **iStoreOS / 香橙派 5 Plus（ARM64）**：`Luma-Web-4.3.8-linux-arm64-v1.luma`
+     - **Windows Web（x64）**：`Luma-Web-4.3.8-windows-amd64-v1.luma`
   2. 登录拾光网页，依次打开 **偏好设置 → 应用更新**。
   3. 选择下载好的 `.luma` 文件，点击 **准备更新**，再点击 **替换并更新**。
-  4. 服务自动重启后刷新页面即可（可在 `/health` 或设置页确认版本为 `4.3.7`）。
+  4. 服务自动重启后刷新页面即可（可在 `/health` 或设置页确认版本为 `4.3.8`）。
 
-> **数据保留说明**：`4.3.7` 升级包采用 `dataPolicy=preserve`，升级时仅替换应用前后端程序文件，**完整保留** `/data` 下已配置的相册源、索引缓存、收藏、轮播方案与保险箱数据；挂载在 `/photos` 的原始照片目录只读独立，不受应用更新影响。
+> **数据保留说明**：`4.3.8` 升级包采用 `dataPolicy=preserve`，升级时仅替换应用前后端程序文件，**完整保留** `/data` 下已配置的相册源、索引缓存、收藏、轮播方案与保险箱数据；挂载在 `/photos` 的原始照片目录只读独立，不受应用更新影响。
 
 ### 2. 全新 Docker 部署（群晖 / iStoreOS / 香橙派）
 
@@ -57,14 +57,23 @@
    docker compose -f compose.nas.yaml up -d            # 群晖 x86_64
    docker compose -f compose.orangepi5plus.yaml up -d  # 香橙派 / ARM64
    ```
-3. 启动后从 [`web-v4.3.7` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.7) 下载对应平台的 `.luma` 升级包，在网页端 **偏好设置 → 应用更新** 一键无损升级至 `4.3.7`；升级后即可直接用内置的 **立即在线更新**，后续版本迭代均无需重打或重拉 Docker 镜像。
+3. 启动后从 [`web-v4.3.8` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.8) 下载对应平台的 `.luma` 升级包，在网页端 **偏好设置 → 应用更新** 一键无损升级至 `4.3.8`；升级后即可直接用内置的 **立即在线更新**，后续版本迭代均无需重打或重拉 Docker 镜像。
 
 ### 3. Windows 桌面端与本机 Web 服务运行
 
-- **Windows 桌面端**：从 [`web-v4.3.7` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.7) 下载 `LumaAlbumReact-4.3.7-windows-x64.exe` 直接双击运行（需 Windows 10/11 自带 WebView2 运行时；后续可直接在 **偏好设置 → 应用更新** 点击「立即在线更新」自动替换重启）。
+- **Windows 桌面端**：从 [`web-v4.3.8` Release](https://github.com/BinaryEisley/LumaAlbum-Releases/releases/tag/web-v4.3.8) 下载 `LumaAlbumReact-4.3.8-windows-x64.exe` 直接双击运行（需 Windows 10/11 自带 WebView2 运行时；后续可直接在 **偏好设置 → 应用更新** 点击「立即在线更新」自动替换重启）。
 - **Windows 本机 Web 服务**：构建后双击 `web/Start-Web.cmd` 启动内嵌前端的 `web/release/luma-web.exe`，默认监听本机端口，后续同样支持在网页端一键在线更新或上传 `Luma-Web-*-windows-amd64-v1.luma` 自升级。
 
 > **v4 更新协议说明**：v4 采用轻量化无签名 `.luma` 包协议，更新流程无需配置公钥/私钥或额外校验版本与架构代号；在线直连更新额外校验官方 `manifest.json` 的 SHA-256 摘要，更新器保留 `LUMAUPD2` 包头、压缩分片边界与安全相对路径校验，防止异常包写出应用目录。首次从 3.x 升至 4.0.1 基线包时使用 `dataPolicy=fresh` 初始化新数据目录，4.0.2 及后续常规升级默认使用 `dataPolicy=preserve`。
+
+---
+
+## 4.3.8 更新重点（2026-12-12）
+
+- 保留 65 种背景、液态玻璃和影廊效果。取消应用主动限帧与按负载自动降精度。原自动档切换为高精度，手动选择的均衡和省电档继续生效。
+- 在「偏好设置 → 外观与特效」打开实时性能面板，可查看并导出页面回调、背景调度和各层渲染方式。实际显示效果受设备和浏览器影响。
+- 修复从影廊打开错误照片、跨相册续播保存错误，以及目录扫描时遗漏新增文件的问题。
+- 修复移入保险箱失败后收藏丢失、锁定和退出后旧请求回填、多个窗口相互干扰更新的问题。
 
 ---
 

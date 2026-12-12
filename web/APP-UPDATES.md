@@ -51,3 +51,15 @@ powershell -ExecutionPolicy Bypass -File web/scripts/build-app-update.ps1 -Targe
 ## GitHub Actions 自动构建
 
 推送 `web-v*` / `v*` 标签或在 Actions 页面运行 **Release Upgrade Packages**（`.github/workflows/release-updates.yml`），会自动在云端无 Docker 编译并产出全平台 `.luma` 升级包及 Windows 桌面端 `.exe`。
+
+## Windows 本地双产物验证
+
+`web/scripts/build.ps1` 默认生成可独立启动的 `web/release/luma-web.exe`。使用 `-ExternalAssets` 或制作 Windows 升级包时，外置资源程序输出到 `web/release/windows-amd64/luma-web.exe`，需要配套的 `LUMA_ASSET_DIR`。两种构建共用 Cargo 缓存。不要分发会被下次编译替换的 `target/release` 下的文件。
+
+在仓库根目录使用同一份 `React/dist` 运行下列命令，可检查首页、所有公开资源、健康状态和更新代理。验证只使用临时数据与本机回环地址。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File web/scripts/build.ps1 -SkipFrontend
+powershell -ExecutionPolicy Bypass -File web/scripts/build-app-update.ps1 -SkipFrontend -Target Windows
+py -3 web/scripts/verify_windows_delivery.py
+```
